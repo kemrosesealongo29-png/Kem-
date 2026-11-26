@@ -1,0 +1,846 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daylight | Daily Journal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary: #8174d8;
+    --primary-light: #eeeaff;
+    --bg: #f8f7fc;
+    --card: #ffffff;
+    --text: #28253b;
+    --muted: #89869c;
+    --border: #eceaf3;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+.app {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    width: 245px;
+    background: white;
+    border-right: 1px solid var(--border);
+    padding: 30px 20px;
+    position: fixed;
+    height: 100vh;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: var(--primary);
+    margin-bottom: 40px;
+}
+
+.logo span {
+    color: #333047;
+}
+
+.menu-title {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 20px 10px;
+}
+
+.nav {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.nav button {
+    padding: 13px;
+    border: none;
+    background: transparent;
+    border-radius: 10px;
+    text-align: left;
+    font-size: 15px;
+    color: #66637b;
+    cursor: pointer;
+}
+
+.nav button:hover,
+.nav button.active {
+    background: var(--primary-light);
+    color: var(--primary);
+}
+
+.profile {
+    position: absolute;
+    bottom: 25px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+}
+
+.avatar {
+    background: #e9e4ff;
+    padding: 12px;
+    border-radius: 50%;
+}
+
+.profile small {
+    color: var(--muted);
+}
+
+/* MAIN CONTENT */
+
+.main {
+    margin-left: 245px;
+    padding: 35px;
+    width: calc(100% - 245px);
+}
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.topbar h1 {
+    font-size: 28px;
+}
+
+.topbar p {
+    color: var(--muted);
+    margin-top: 7px;
+}
+
+.date {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 12px 18px;
+    border-radius: 12px;
+}
+
+/* CARDS */
+
+.card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.stat-number {
+    font-size: 30px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* MOOD */
+
+.moods {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.mood {
+    border: 1px solid var(--border);
+    background: white;
+    padding: 13px;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    min-width: 75px;
+}
+
+.mood span {
+    font-size: 25px;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.mood.selected {
+    background: var(--primary-light);
+    border-color: var(--primary);
+}
+
+/* EDITOR */
+
+.editor h2 {
+    margin-bottom: 20px;
+}
+
+input, textarea {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 15px;
+    font-family: inherit;
+    font-size: 15px;
+    outline: none;
+    margin-bottom: 15px;
+    background: #fcfbff;
+}
+
+input:focus, textarea:focus {
+    border-color: var(--primary);
+}
+
+textarea {
+    resize: vertical;
+    min-height: 220px;
+    line-height: 1.8;
+}
+
+.actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+button.primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 13px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+button.primary:hover {
+    background: #6d5ec5;
+}
+
+button.secondary {
+    background: #f1eff9;
+    color: #5e548d;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+}
+
+/* ENTRIES */
+
+.entry-item {
+    padding: 18px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    margin-top: 15px;
+    background: white;
+}
+
+.entry-item h3 {
+    margin-bottom: 8px;
+}
+
+.entry-item p {
+    color: var(--muted);
+    line-height: 1.6;
+    margin: 8px 0;
+    white-space: pre-wrap;
+}
+
+.entry-date {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.entry-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.entry-actions button {
+    border: none;
+    background: #f1eff9;
+    color: #665b9a;
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.entry-actions .delete {
+    background: #fff0f0;
+    color: #d14d4d;
+}
+
+.search {
+    max-width: 350px;
+}
+
+.hidden {
+    display: none;
+}
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    padding: 25px;
+    font-size: 13px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+        padding: 15px;
+        border-right: none;
+        border-bottom: 1px solid var(--border);
+    }
+
+    .app {
+        flex-direction: column;
+    }
+
+    .logo {
+        margin-bottom: 15px;
+    }
+
+    .nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .nav button {
+        padding: 10px;
+    }
+
+    .menu-title, .profile {
+        display: none;
+    }
+
+    .main {
+        margin-left: 0;
+        width: 100%;
+        padding: 20px;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- SIDEBAR -->
+<aside class="sidebar">
+
+    <div class="logo">☀ Day<span>light</span></div>
+
+    <p class="menu-title">MENU</p>
+
+    <nav class="nav">
+        <button class="active" onclick="showPage('dashboard',this)">
+            🏠 Dashboard
+        </button>
+
+        <button onclick="showPage('entries',this)">
+            📖 My Entries
+        </button>
+
+        <button onclick="showPage('write',this)">
+            ✍ Write Journal
+        </button>
+    </nav>
+
+    <div class="profile">
+        <div class="avatar">👤</div>
+        <div>
+            <strong>Alex Morgan</strong><br>
+            <small>Journal Writer</small>
+        </div>
+    </div>
+
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+<!-- DASHBOARD -->
+<section id="dashboard">
+
+    <div class="topbar">
+        <div>
+            <h1>Good day, Alex ☀️</h1>
+            <p>Take a moment to reflect on your day.</p>
+        </div>
+
+        <div class="date" id="today"></div>
+    </div>
+
+    <div class="stats">
+
+        <div class="card">
+            <div class="stat-label">📚 Total Entries</div>
+            <div class="stat-number" id="total">0</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">🔥 Writing Streak</div>
+            <div class="stat-number" id="streak">0 days</div>
+        </div>
+
+        <div class="card">
+            <div class="stat-label">✍ Total Words</div>
+            <div class="stat-number" id="words">0</div>
+        </div>
+
+    </div>
+
+    <!-- MOOD -->
+    <div class="card">
+
+        <h2>How are you feeling today?</h2>
+        <p style="color:#89869c;margin-top:8px">
+            Choose a mood that describes your day.
+        </p>
+
+        <div class="moods">
+
+            <button class="mood" onclick="selectMood('😊 Happy',this)">
+                <span>😊</span>Happy
+            </button>
+
+            <button class="mood" onclick="selectMood('😌 Calm',this)">
+                <span>😌</span>Calm
+            </button>
+
+            <button class="mood" onclick="selectMood('😔 Sad',this)">
+                <span>😔</span>Sad
+            </button>
+
+            <button class="mood" onclick="selectMood('😴 Tired',this)">
+                <span>😴</span>Tired
+            </button>
+
+            <button class="mood" onclick="selectMood('🤩 Excited',this)">
+                <span>🤩</span>Excited
+            </button>
+
+            <button class="mood" onclick="selectMood('😰 Anxious',this)">
+                <span>😰</span>Anxious
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- WRITE -->
+    <div class="card editor">
+
+        <h2>📝 Write Today's Entry</h2>
+
+        <input type="text" id="title"
+               placeholder="Give your journal a title...">
+
+        <textarea id="content"
+                  placeholder="Dear diary, today..."></textarea>
+
+        <div class="actions">
+
+            <span style="color:#89869c" id="wordCount">
+                0 words
+            </span>
+
+            <button class="primary" onclick="saveEntry()">
+                💾 Save Entry
+            </button>
+
+        </div>
+
+    </div>
+
+    <!-- RECENT -->
+    <div class="card">
+
+        <h2>Recent Entries</h2>
+
+        <div id="recent"></div>
+
+        <button class="secondary"
+                onclick="showPage('entries')"
+                style="margin-top:20px">
+            View All Entries →
+        </button>
+
+    </div>
+
+</section>
+
+<!-- ALL ENTRIES -->
+<section id="entries" class="hidden">
+
+    <div class="topbar">
+        <div>
+            <h1>My Journal 📖</h1>
+            <p>Your memories, thoughts, and stories.</p>
+        </div>
+    </div>
+
+    <input class="search"
+           type="text"
+           id="search"
+           placeholder="🔍 Search journal entries..."
+           oninput="renderEntries()">
+
+    <div id="allEntries"></div>
+
+</section>
+
+<!-- WRITE PAGE -->
+<section id="write" class="hidden">
+
+    <div class="topbar">
+        <div>
+            <h1>Write Journal ✍</h1>
+            <p>Express your thoughts freely.</p>
+        </div>
+    </div>
+
+    <div class="card editor">
+
+        <input type="text" id="title2"
+               placeholder="Journal title">
+
+        <textarea id="content2"
+                  placeholder="Start writing your story..."></textarea>
+
+        <button class="primary" onclick="saveEntry2()">
+            Save Journal Entry
+        </button>
+
+    </div>
+
+</section>
+
+<footer>
+    Daylight Journal · Your personal space for reflection ☀
+</footer>
+
+</main>
+</div>
+
+<script>
+
+// DATE
+document.getElementById("today").textContent =
+    new Date().toLocaleDateString("en-US", {
+        month: "long",
+        day: "numeric",
+        year: "numeric"
+    });
+
+// STORAGE
+let entries = JSON.parse(
+    localStorage.getItem("daylightEntries") || "[]"
+);
+
+let selectedMood = "";
+let editId = null;
+
+// NAVIGATION
+function showPage(page, btn) {
+
+    document.querySelectorAll("main section").forEach(section => {
+        section.classList.add("hidden");
+    });
+
+    document.getElementById(page).classList.remove("hidden");
+
+    document.querySelectorAll(".nav button").forEach(button => {
+        button.classList.remove("active");
+    });
+
+    if(btn) btn.classList.add("active");
+
+    renderEntries();
+    updateStats();
+}
+
+// MOOD
+function selectMood(mood, button) {
+
+    selectedMood = mood;
+
+    document.querySelectorAll(".mood").forEach(btn => {
+        btn.classList.remove("selected");
+    });
+
+    button.classList.add("selected");
+}
+
+// WORD COUNT
+document.getElementById("content").addEventListener("input", function() {
+
+    let words = this.value.trim().split(/\s+/).filter(Boolean);
+
+    document.getElementById("wordCount").textContent =
+        words.length + " words";
+
+});
+
+// SAVE ENTRY
+function saveEntry() {
+
+    let title = document.getElementById("title").value.trim();
+    let content = document.getElementById("content").value.trim();
+
+    if(!title || !content) {
+        alert("Please enter a title and journal content.");
+        return;
+    }
+
+    let entry = {
+        id: editId || Date.now(),
+        title: title,
+        content: content,
+        mood: selectedMood,
+        date: new Date().toLocaleDateString(),
+        timestamp: new Date().toISOString()
+    };
+
+    if(editId) {
+        entries = entries.map(item =>
+            item.id === editId ? entry : item
+        );
+    } else {
+        entries.unshift(entry);
+    }
+
+    localStorage.setItem("daylightEntries", JSON.stringify(entries));
+
+    alert("Journal entry saved successfully! 💜");
+
+    document.getElementById("title").value = "";
+    document.getElementById("content").value = "";
+
+    selectedMood = "";
+    editId = null;
+
+    document.querySelectorAll(".mood").forEach(btn =>
+        btn.classList.remove("selected")
+    );
+
+    renderEntries();
+    updateStats();
+}
+
+// SECOND EDITOR
+function saveEntry2() {
+
+    document.getElementById("title").value =
+        document.getElementById("title2").value;
+
+    document.getElementById("content").value =
+        document.getElementById("content2").value;
+
+    saveEntry();
+
+    document.getElementById("title2").value = "";
+    document.getElementById("content2").value = "";
+
+    showPage("dashboard");
+}
+
+// RENDER ENTRIES
+function renderEntries() {
+
+    let recent = document.getElementById("recent");
+    let all = document.getElementById("allEntries");
+
+    recent.innerHTML = "";
+    all.innerHTML = "";
+
+    let query = document.getElementById("search").value.toLowerCase();
+
+    let filtered = entries.filter(entry =>
+        entry.title.toLowerCase().includes(query) ||
+        entry.content.toLowerCase().includes(query)
+    );
+
+    filtered.slice(0,3).forEach(entry => {
+        recent.innerHTML += entryHTML(entry);
+    });
+
+    filtered.forEach(entry => {
+        all.innerHTML += entryHTML(entry);
+    });
+
+    if(entries.length === 0) {
+        recent.innerHTML =
+            "<p style='color:#89869c;margin-top:15px'>No entries yet. Write your first journal!</p>";
+
+        all.innerHTML =
+            "<p style='color:#89869c;margin-top:15px'>Your journal is empty.</p>";
+    }
+}
+
+// ENTRY CARD
+function entryHTML(entry) {
+
+    return `
+    <div class="entry-item">
+
+        <div class="entry-date">
+            ${entry.date} · ${entry.mood || "No mood selected"}
+        </div>
+
+        <h3>${escapeHTML(entry.title)}</h3>
+
+        <p>${escapeHTML(entry.content.substring(0,250))}</p>
+
+        <div class="entry-actions">
+
+            <button onclick="editEntry(${entry.id})">
+                ✏ Edit
+            </button>
+
+            <button class="delete"
+                    onclick="deleteEntry(${entry.id})">
+                🗑 Delete
+            </button>
+
+        </div>
+
+    </div>`;
+}
+
+// SAFE DISPLAY
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, char => ({
+        "&":"&amp;",
+        "<":"&lt;",
+        ">":"&gt;",
+        '"':"&quot;",
+        "'":"&#39;"
+    }[char]));
+}
+
+// EDIT
+function editEntry(id) {
+
+    let entry = entries.find(item => item.id === id);
+
+    if(!entry) return;
+
+    editId = id;
+
+    document.getElementById("title").value = entry.title;
+    document.getElementById("content").value = entry.content;
+
+    showPage("dashboard");
+
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+// DELETE
+function deleteEntry(id) {
+
+    if(confirm("Delete this journal entry?")) {
+
+        entries = entries.filter(item => item.id !== id);
+
+        localStorage.setItem("daylightEntries", JSON.stringify(entries));
+
+        renderEntries();
+        updateStats();
+    }
+}
+
+// STATISTICS
+function updateStats() {
+
+    document.getElementById("total").textContent =
+        entries.length;
+
+    let totalWords = entries.reduce((sum,entry) =>
+        sum + entry.content.trim().split(/\s+/).filter(Boolean).length, 0
+    );
+
+    document.getElementById("words").textContent =
+        totalWords;
+
+    document.getElementById("streak").textContent =
+        calculateStreak() + " days";
+}
+
+// STREAK
+function calculateStreak() {
+
+    let dates = [...new Set(entries.map(entry =>
+        new Date(entry.timestamp).toDateString()
+    ))];
+
+    dates.sort((a,b) => new Date(b) - new Date(a));
+
+    let streak = 0;
+    let today = new Date();
+
+    for(let date of dates) {
+
+        let expected = new Date(today);
+        expected.setDate(today.getDate() - streak);
+
+        if(date === expected.toDateString()) {
+            streak++;
+        } else {
+            break;
+        }
+    }
+
+    return streak;
+}
+
+// INITIAL LOAD
+renderEntries();
+updateStats();
+
+</script>
+
+</body>
+</html>
